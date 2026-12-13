@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://example.com/",
+    url: "https://blog.yangyiit.top/",
     title: "我的博客",
     description: "记录日常、阅读与灵感。",
     author: "博主",
