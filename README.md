@@ -30,8 +30,15 @@ Cloudflare Pages 或 Netlify 可使用构建命令 `pnpm build`，输出目录 `
 
 GitHub Actions 会在每次 `push` 和 `pull_request` 时安装依赖并运行构建，Front Matter 错误会导致 CI 失败。
 
-### Cloudflare Workers 静态部署
+### Cloudflare Pages 部署
 
-如果创建的是 Workers 项目，构建命令使用 `pnpm build`，部署命令使用 `npx wrangler deploy`。
-仓库的 `wrangler.jsonc` 指定直接上传 `dist` 静态资源，无需安装 Astro Cloudflare 适配器。
-Worker 名称为 `myblog`，与当前 Cloudflare 项目一致。自定义域名在 Cloudflare 控制台绑定。
+在 Cloudflare 的 Workers 和 Pages 中新建 **Pages** 项目，连接 GitHub 仓库 `YearnstudioYangyi/MyBlog`。
+
+- 生产分支：`main`
+- 构建命令：`pnpm build`
+- 构建输出目录：`dist`
+- 根目录：留空
+- Node.js 版本：`24`
+
+Pages 的 Git 自动部署不需要填写 `npx wrangler deploy`。`wrangler.jsonc` 使用 Pages 的 `pages_build_output_dir` 配置。
+部署成功后，在 Pages 项目的自定义域中添加 `blog.yangyiit.top`。如果域名已绑定到旧 Worker，先在旧 Worker 中解除该域名绑定。
