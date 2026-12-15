@@ -9,14 +9,15 @@
 ```yaml
 ---
 title: "文章标题"
-pubDatetime: 2026-12-13T09:00:00Z
 description: "一句话摘要"
 ---
 
 从这里开始写正文。
 ```
 
-`title`、`pubDatetime` 和 `description` 是必填项。可选标签用 `tags` 列表填写；可选草稿开关为 `draft: true`。草稿不会出现在生产构建的文章列表中；发布时删除该字段或改为 `draft: false`。
+只需填写 `title` 和 `description`。省略整行 `pubDatetime` 时，非草稿随部署发布，日期取文件最早可查的 Git 提交时间（包括草稿阶段）。本地未提交文件使用修改时间。浅克隆的历史可能不完整。若要固定日期，可填写 `pubDatetime: 2026-12-15T09:00:00+08:00`。未来日期需到当天重新构建。
+
+可选标签用 `tags` 列表填写；可选草稿开关为 `draft: true`。草稿不会出现在生产构建的文章列表中；发布时删除该字段或改为 `draft: false`。
 
 ## 本地预览与部署
 

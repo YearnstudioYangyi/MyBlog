@@ -1,12 +1,46 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
+import { execFileSync } from "node:child_process";
+import { statSync } from "node:fs";
 import config from "@/config";
 
 export const BLOG_PATH = "src/content/posts";
 
+const postFiles = glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` });
+
+function publicationDate(file: string) {
+  // Prefer the oldest commit for this file, including its previous names.
+  try {
+    const dates = execFileSync(
+      "git", ["log", "--follow", "--format=%cI", "--", file],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    if (dates) return new Date(dates.split("\n").at(-1)!);
+  } catch {
+    // Local previews can also run outside a Git checkout.
+  }
+  return statSync(file).mtime;
+}
+
 const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
+  loader: {
+    ...postFiles,
+    load(context) {
+      return postFiles.load({
+        ...context,
+        parseData(entry) {
+          if (entry.filePath && entry.data.pubDatetime === undefined) {
+            return context.parseData({
+              ...entry,
+              data: { ...entry.data, pubDatetime: publicationDate(entry.filePath) },
+            });
+          }
+          return context.parseData(entry);
+        },
+      });
+    },
+  },
   schema: ({ image }) =>
     z.object({
       author: z.string().default(config.site.author),
