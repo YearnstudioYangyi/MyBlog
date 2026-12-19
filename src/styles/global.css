@@ -37,3 +37,58 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+@keyframes reveal-content {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main-content {
+    view-transition-name: blog-content;
+  }
+
+  ::view-transition-old(blog-content) {
+    animation-duration: 120ms;
+  }
+
+  ::view-transition-new(blog-content) {
+    animation: reveal-content 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Keep the header still while the next page comes in. */
+  header {
+    view-transition-name: blog-header;
+  }
+
+  .post-card {
+    animation: reveal-content 280ms ease-out backwards;
+  }
+
+  .post-card:nth-child(2) { animation-delay: 45ms; }
+  .post-card:nth-child(3) { animation-delay: 90ms; }
+  .post-card:nth-child(n + 4) { animation-delay: 135ms; }
+
+  body, header > div, a, .post-card, header img {
+    transition: color 180ms ease, background-color 200ms ease,
+      border-color 180ms ease, translate 180ms ease, scale 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .post-card:hover { translate: 3px 0; }
+    .post-tag:hover { translate: 0 -2px; }
+    header a:hover img { scale: 1.08; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  #theme-btn svg { transition: none; }
+}
