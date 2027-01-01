@@ -5,6 +5,15 @@
   .app-prose {
     @apply prose;
 
+    p,
+    li {
+      line-height: 2;
+    }
+
+    > p {
+      margin-block: 1.5em;
+    }
+
     h1,
     h2,
     h3,
